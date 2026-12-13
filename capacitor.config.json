@@ -1,1 +1,1 @@
-{"appId":"com.arafat.rafiq","appName":"رفيق","plugins":{"LocalNotifications":{"iconColor":"#0e5f4c","smallIcon":"ic_stat_icon_config_sample"}},"server":{"androidScheme":"https"},"webDir":"www"}
+{"appId":"com.arafat.rafiq","appName":"رفيق","plugins":{"Geolocation":{"permissions":["ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION"]},"LocalNotifications":{"iconColor":"#0e5f4c","smallIcon":"ic_stat_icon_config_sample","sound":"adhan.mp3"},"SplashScreen":{"backgroundColor":"#0e5f4c","launchShowDuration":1500,"showSpinner":false}},"server":{"androidScheme":"https"},"webDir":"www"}
