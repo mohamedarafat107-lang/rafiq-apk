@@ -1216,7 +1216,7 @@ function dailyContent(){
 }
 // In-app update check: compares the installed build with version.json on GitHub.
 // Silent on any failure (offline, network error, bad JSON) — the card only shows when a newer version exists.
-var CURRENT_VERSION_CODE = 5;
+var CURRENT_VERSION_CODE = 6;
 async function checkForUpdate(manual){
   manual=!!manual;
   var statusEl=document.getElementById('manualUpdateStatus');
