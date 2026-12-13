@@ -38,6 +38,13 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          bash scripts/patch-android-manifest.sh
+
+
+      - name: Use fixed debug signing key (same signature every build)
+        run: |
+          mkdir -p ~/.android
+          keytool -importkeystore -srckeystore debug.keystore.p12 -srcstoretype PKCS12 -srcstorepass android -srcalias androiddebugkey -destkeystore ~/.android/debug.keystore -deststoretype JKS -deststorepass android -destkeypass android -noprompt
 
       - name: Build debug APK
         run: cd android && ./gradlew assembleDebug
