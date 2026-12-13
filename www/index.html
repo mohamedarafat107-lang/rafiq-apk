@@ -68,6 +68,21 @@ body.night .card h2,body.night .card h3{color:#FFE9A8}
 .prayer{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:var(--green-soft);border:1px solid transparent}
 .prayer.next{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 1px var(--gold) inset}
 .prayer .t{direction:ltr;font-weight:800;font-variant-numeric:tabular-nums}
+/* v1.2.0: prayer marking, streak, Ramadan, stories audio */
+.prayer .prayed-btn{border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:20px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.prayer .prayed-btn.done{background:var(--gold);color:#fff}
+.prayer.done{background:var(--gold-soft)}
+.progress-bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:8px;transition:width .4s}
+.streak-num{font-size:34px;font-weight:900;color:var(--green)}
+.ramadan-card{background:linear-gradient(135deg,#0E5F4C,#1B7A5E);color:#FFF7E0;border-radius:var(--radius);padding:18px;margin-top:14px}
+.ramadan-card h2,.ramadan-card h3{color:#F6C453}
+.ramadan-card .progress-bar{background:rgba(255,255,255,.25)}
+.story-item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.story-item h4{margin:0 0 6px;color:var(--green)}
+.tts-btn{border:1px solid var(--green);background:transparent;color:var(--green);border-radius:20px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.tts-btn.playing{background:var(--green);color:#fff}
+
 .section{display:none;padding-top:14px}
 .section.active{display:block}
 .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -251,12 +266,35 @@ body.night .home-sec-title{color:#FFE9A8}
         <h2>مواقيت اليوم</h2>
         <div class="prayer-list" id="homePrayers"><p>جارٍ تحميل المواقيت…</p></div>
     </div>
+    <div class="card" id="challengeCard" style="margin-top:14px">
+      <h2>🏆 تحدي الصلاة — رفيقك في نجاحك</h2>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div class="streak-num" id="streakNum">٠</div>
+        <div style="flex:1;min-width:180px">
+          <p style="margin:2px 0;font-weight:800" id="streakText">ابدأ اليوم: اضغط «صلّيت» بعد كل صلاة.</p>
+          <div class="progress-bar"><div class="progress-fill" id="streakFill" style="width:0%"></div></div>
+          <p style="margin:2px 0;font-size:13px;color:var(--muted);font-weight:700" id="streakGoal">الهدف: ٤٠ يوماً متتالية — يوماً بيوم، من غير استعجال.</p>
+        </div>
+      </div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">كل يوم تصلّي فيه الصلوات الخمس في وقتها يتحسب لك يوم كامل. السلسلة بتتحفظ على جهازك بس، ومفيش مقارنة مع حد — دي رحلتك انت.</p>
+    </div>
+    <div class="ramadan-card" id="ramadanCard" style="display:none">
+      <h2>🌙 رمضان كريم</h2>
+      <p style="margin:4px 0;font-weight:800;font-size:18px" id="ramadanTitle">—</p>
+      <p style="margin:4px 0" id="ramadanTimes">—</p>
+      <p style="margin:8px 0" class="quran-font" id="ramadanDua">دعاء الإفطار: «ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله»</p>
+      <h3 style="margin-top:12px">📖 تحدي ختمة رمضان — جزء في اليوم</h3>
+      <div class="progress-bar"><div class="progress-fill" id="khatmaFill" style="width:0%"></div></div>
+      <p style="margin:4px 0;font-weight:700" id="khatmaText">٠ / ٣٠ جزءاً</p>
+      <button class="pill gold" id="khatmaBtn" onclick="markKhatmaJuz()">أنجزت جزء اليوم ✓</button>
+    </div>
     <h2 class="home-sec-title">⚡ إجراءات سريعة</h2>
     <div class="tools quick-grid">
       <button class="tool" onclick="openTool('tasbih')"><span class="ic">📿</span><b>المسبحة</b><span>عدّاد تسبيح</span></button>
       <button class="tool" onclick="openTool('zakat')"><span class="ic">⚖️</span><b>الزكاة</b><span>حاسبة سريعة</span></button>
       <button class="tool" onclick="openTool('kahf')"><span class="ic">🌙</span><b>الجمعة والكهف</b><span>فضل اليوم</span></button>
       <button class="tool" onclick="openTool('stories')"><span class="ic">📚</span><b>قصص الأنبياء</b><span>الموقع الكامل</span></button>
+      <button class="tool" onclick="openTool('storiesAudio')"><span class="ic">🎧</span><b>قصص بالصوت</b><span>استمع وتعلم</span></button>
       <button class="tool" onclick="openTool('hijri')"><span class="ic">🗓️</span><b>التقويم الهجري</b><span>التاريخ اليوم</span></button>
       <button class="tool" onclick="openTool('gold')"><span class="ic">🪙</span><b>سعر الذهب</b><span>نصاب الزكاة</span></button>
     </div>
@@ -287,6 +325,7 @@ body.night .home-sec-title{color:#FFE9A8}
           <h3 style="margin-top:14px">✦ حديث اليوم</h3>
           <p id="hadithDay" style="margin:4px 0">—</p>
           <p style="color:var(--muted);font-weight:700;font-size:13px" id="hadithRef"></p>
+          <button class="tts-btn" id="hadithListenBtn" onclick="speakHadith(this)">🔊 استمع للحديث</button>
     </div>
   </section>
 
@@ -422,6 +461,12 @@ body.night .home-sec-title{color:#FFE9A8}
       <p>قصص كاملة بالآيات بنصها ومراجعها وأحاديث الصحيحين فقط، مع تبديل بين الفصحى والمصري.</p>
       <a class="pill gold" style="display:inline-block;text-decoration:none" href="https://qisas-al-anbiya.pages.dev/" target="_blank" rel="noopener">افتح موقع قصص الأنبياء</a>
     </div>
+    <div class="card" id="tool-storiesAudio" style="margin-top:16px;display:none">
+      <h3>🎧 قصص الأنبياء — استمع</h3>
+      <p style="font-size:14px">قصص مختصرة من القرآن الكريم، مع مرجع كل قصة. اضغط «استمع» لسماعها بصوت الجهاز (عربي)، و«إيقاف» للتوقف.</p>
+      <p id="ttsStatus" style="font-size:13px;color:var(--muted);font-weight:700"></p>
+      <div id="storiesAudioList"></div>
+    </div>
     <div class="card" id="tool-hijri" style="margin-top:16px;display:none">
       <h3>التقويم الهجري</h3>
       <p style="font-size:14px">التاريخ الهجري اليوم:</p>
@@ -484,7 +529,10 @@ function updateLocationLabel(){
 function applyTimingsData(j){
   prayersData=j.data.timings;
   var hj=j.data.date.hijri;
+  hijriMonthNum=hj.month&&hj.month.number?+hj.month.number:0;
+  hijriDayNum=hj.day?+hj.day:0;
   document.getElementById('hijriDate').textContent=toAr(hj.day)+' '+hj.month.ar+' '+toAr(hj.year)+' هـ';
+  renderRamadan();
   document.getElementById('gregDate').textContent=j.data.date.readable;
   renderPrayers(); startCountdown(); schedulePrayerNotifications();
 }
@@ -570,6 +618,7 @@ async function onLocationSuccess(pos){
   setLocationStatus('جارٍ ضبط المواقيت والقبلة على موقعك…',true);
   var name=await reverseGeocodeName(userLat,userLon);
   gpsCityName=name||'موقعك الحالي'; currentCityName=gpsCityName;
+  try{localStorage.setItem(GPS_KEY,JSON.stringify({lat:userLat,lon:userLon,name:gpsCityName,at:Date.now()}))}catch(e){}
   setLocationStatus('تم تفعيل موقعك: '+gpsCityName+' — المواقيت والقبلة دلوقتي محسوبة من إحداثياتك الفعلية، مش من القاهرة.',true);
   var btn=document.getElementById('useLocationBtn'); if(btn)btn.textContent='📍 موقعي مفعّل — تحديث الموقع';
   updateLocationLabel();
@@ -639,6 +688,18 @@ function requestLocation(isManual){
   },{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
 }
 function initLocation(){
+  /* GPS first: reuse a saved device location (30 days) so times + Qibla update automatically on open without asking again. */
+  try{
+    var saved=JSON.parse(localStorage.getItem(GPS_KEY)||'null');
+    if(saved&&saved.lat!=null&&saved.lon!=null&&(Date.now()-(saved.at||0))<30*86400000){
+      userLat=saved.lat; userLon=saved.lon; locationMode='gps';
+      gpsCityName=saved.name||'موقعك الحالي'; currentCityName=gpsCityName;
+      setLocationStatus('موقعك محفوظ من قبل: '+gpsCityName+' — المواقيت والقبلة محسوبة من إحداثياتك الفعلية.',true);
+      var b=document.getElementById('useLocationBtn'); if(b)b.textContent='📍 موقعي مفعّل — تحديث الموقع';
+      updateLocationLabel();
+      return;
+    }
+  }catch(e){}
   /* Check the permission state first so a previously-blocked site gets the fix-it instructions immediately instead of a silent failure. */
   if(navigator.permissions&&navigator.permissions.query){
     navigator.permissions.query({name:'geolocation'}).then(function(st){
@@ -656,10 +717,18 @@ function initLocation(){
 }
 function renderPrayers(){
   if(!prayersData)return;
-  var html=order.map(function(k){return '<div class="prayer" data-p="'+k+'"><b>'+prayerNames[k]+'</b><span class="t">'+fmt12(prayersData[k])+'</span></div>'}).join('');
+  var html=order.map(function(k){
+    var btn='';
+    if(k!=='Sunrise'){
+      var done=isPrayed(k);
+      btn='<button class="prayed-btn'+(done?' done':'')+'" onclick="markPrayed(\''+k+'\',this)">'+(done?'صلّيت ✓':'صلّيت؟')+'</button>';
+    }
+    return '<div class="prayer'+(isPrayed(k)?' done':'')+'" data-p="'+k+'"><b>'+prayerNames[k]+'</b><span style="display:flex;gap:8px;align-items:center"><span class="t">'+fmt12(prayersData[k])+'</span>'+btn+'</span></div>';
+  }).join('');
   document.getElementById('homePrayers').innerHTML=html;
   var extra=['Imsak','Midnight'].map(function(k){return '<div class="prayer" data-p="'+k+'"><b>'+prayerNames[k]+'</b><span class="t">'+fmt12(prayersData[k])+'</span></div>'}).join('');
   document.getElementById('fullPrayers').innerHTML=html+extra;
+  renderChallenge();
 }
 function nextPrayer(){
   if(!prayersData)return null; var now=new Date();
@@ -922,7 +991,7 @@ function enableCompass(){
   else{window.addEventListener('deviceorientationabsolute',handler);window.addEventListener('deviceorientation',handler);out.textContent='تم تفعيل البوصلة — حرّك الجهاز على شكل ٨ للمعايرة.'}
 }
 /* Tools */
-function openTool(id){['tasbih','zakat','kahf','stories','hijri','gold'].forEach(function(t){document.getElementById('tool-'+t).style.display=(t===id?'block':'none')});if(id==='hijri'){var h=document.getElementById('hijriDate');if(h)document.getElementById('hijriToolDate').textContent=h.textContent;var g=document.getElementById('gregDate');if(g)document.getElementById('gregToolDate').textContent=g.textContent;}if(id==='gold'){var gp=document.getElementById('goldPrice');if(gp)document.getElementById('goldToolPrice').textContent=toAr(gp.value||'6506');}showSection('tools');setTimeout(function(){document.getElementById('tool-'+id).scrollIntoView({behavior:'smooth'})},60)}
+function openTool(id){['tasbih','zakat','kahf','stories','storiesAudio','hijri','gold'].forEach(function(t){document.getElementById('tool-'+t).style.display=(t===id?'block':'none')});if(id==='hijri'){var h=document.getElementById('hijriDate');if(h)document.getElementById('hijriToolDate').textContent=h.textContent;var g=document.getElementById('gregDate');if(g)document.getElementById('gregToolDate').textContent=g.textContent;}if(id==='gold'){var gp=document.getElementById('goldPrice');if(gp)document.getElementById('goldToolPrice').textContent=toAr(gp.value||'6506');}showSection('tools');setTimeout(function(){document.getElementById('tool-'+id).scrollIntoView({behavior:'smooth'})},60)}
 function incTasbih(){tasbih++;document.getElementById('tasbihCount').textContent=toAr(tasbih);if(navigator.vibrate&&tasbih%33===0)navigator.vibrate(30)}
 function resetTasbih(){tasbih=0;document.getElementById('tasbihCount').textContent='٠'}
 function setDhikr(t,btn){document.getElementById('tasbihLabel').textContent=t;document.querySelectorAll('#tool-tasbih .tabs button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');resetTasbih()}
@@ -952,7 +1021,7 @@ function dailyContent(){
 }
 // In-app update check: compares the installed build with version.json on GitHub.
 // Silent on any failure (offline, network error, bad JSON) — the card only shows when a newer version exists.
-var CURRENT_VERSION_CODE = 2;
+var CURRENT_VERSION_CODE = 3;
 async function checkForUpdate(){
   try{
     var res = await fetch('https://raw.githubusercontent.com/mohamedarafat107-lang/rafiq-apk/main/version.json?ts=' + Date.now(), {cache: 'no-store'});
@@ -968,7 +1037,139 @@ async function checkForUpdate(){
     card.style.display = 'block';
   }catch(e){ /* no update check when offline — fail silently */ }
 }
-applyFriday(); dailyContent(); setNeedle(136); updateLocationLabel(); renderResumeCard(); initCapacitorNotifications(); checkForUpdate();
+
+/* ===== v1.2.0 ===== */
+var hijriMonthNum=0, hijriDayNum=0;
+var GPS_KEY='rafiq-gps';
+var PRAYED_KEY='rafiq-prayed';
+var KHATMA_KEY='rafiq-ramadan-khatma';
+var PRAYER_KEYS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function getPrayed(){
+  try{var p=JSON.parse(localStorage.getItem(PRAYED_KEY)||'{}');return (p&&typeof p==='object')?p:{}}catch(e){return {}}
+}
+function isPrayed(k){
+  var p=getPrayed(); var t=p[todayStr()]; return !!(t&&t[k]);
+}
+function isDayComplete(dateStr){
+  var p=getPrayed(); var t=p[dateStr]; if(!t)return false;
+  return PRAYER_KEYS.every(function(k){return !!t[k]});
+}
+function markPrayed(k,btn){
+  try{
+    var p=getPrayed(); var t=todayStr();
+    if(!p[t])p[t]={};
+    p[t][k]=true;
+    localStorage.setItem(PRAYED_KEY,JSON.stringify(p));
+  }catch(e){}
+  renderPrayers();
+}
+function computeStreak(){
+  var streak=0;
+  var d=new Date();
+  if(!isDayComplete(todayStr(d))) d.setDate(d.getDate()-1);
+  while(isDayComplete(todayStr(d))){streak++; d.setDate(d.getDate()-1);}
+  return streak;
+}
+function renderChallenge(){
+  var num=document.getElementById('streakNum'), txt=document.getElementById('streakText'),
+      fill=document.getElementById('streakFill'), goal=document.getElementById('streakGoal');
+  if(!num)return;
+  var streak=computeStreak();
+  num.textContent=toAr(streak);
+  var doneToday=PRAYER_KEYS.filter(function(k){return isPrayed(k)}).length;
+  if(streak>=40){txt.textContent='ما شاء الله — أكملت ٤٠ يوماً متتالية! حافظ على عادتك الجميلة.';}
+  else if(streak>0){txt.textContent='سلسلتك الحالية: '+toAr(streak)+' يوماً متتالية. اليوم صلّيت '+toAr(doneToday)+' من ٥ صلوات.';}
+  else if(doneToday>0){txt.textContent='بداية جميلة — صلّيت '+toAr(doneToday)+' من ٥ صلوات اليوم. أكملها لتبدأ سلسلتك.';}
+  else{txt.textContent='ابدأ اليوم: اضغط «صلّيت» بعد كل صلاة.';}
+  fill.style.width=Math.min(100,Math.round(streak/40*100))+'%';
+  goal.textContent='الهدف: ٤٠ يوماً متتالية — وصلت '+toAr(Math.min(streak,40))+' من ٤٠.';
+}
+/* Ramadan mode — Hijri month 8 = Sha'ban, 9 = Ramadan (from Aladhan) */
+function getKhatma(){
+  try{var k=JSON.parse(localStorage.getItem(KHATMA_KEY)||'null');if(k&&k.year===new Date().getFullYear()&&typeof k.done==='number')return k.done;}catch(e){}
+  return 0;
+}
+function markKhatmaJuz(){
+  try{localStorage.setItem(KHATMA_KEY,JSON.stringify({year:new Date().getFullYear(),done:Math.min(30,getKhatma()+1)}))}catch(e){}
+  renderRamadan();
+}
+function renderRamadan(){
+  var card=document.getElementById('ramadanCard'); if(!card)return;
+  if(hijriMonthNum!==8&&hijriMonthNum!==9){card.style.display='none';return;}
+  card.style.display='block';
+  var title=document.getElementById('ramadanTitle'), times=document.getElementById('ramadanTimes');
+  if(hijriMonthNum===8){
+    var left=Math.max(1,30-hijriDayNum);
+    title.textContent='باقي تقريباً '+toAr(left)+' يوم على رمضان — استعد من دلوقتي.';
+  }else{
+    title.textContent='رمضان كريم — اليوم '+toAr(hijriDayNum)+' من رمضان 🌙';
+  }
+  if(prayersData){
+    times.textContent='الإمساك: '+fmt12(prayersData.Imsak)+' • الإفطار (المغرب): '+fmt12(prayersData.Maghrib);
+  }
+  var done=getKhatma();
+  document.getElementById('khatmaFill').style.width=Math.round(done/30*100)+'%';
+  document.getElementById('khatmaText').textContent=toAr(done)+' / ٣٠ جزءاً';
+  document.getElementById('khatmaBtn').textContent=done>=30?'ما شاء الله — أكملت الختمة! 🎉':'أنجزت جزء اليوم ✓';
+}
+/* Text-to-speech (Arabic) — device speech, silent when unavailable */
+function speakText(text,btn){
+  try{
+    if(!('speechSynthesis' in window)||!text){return false;}
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='ar-SA'; u.rate=0.95;
+    var voices=window.speechSynthesis.getVoices()||[];
+    var ar=voices.filter(function(v){return (v.lang||'').toLowerCase().indexOf('ar')===0})[0];
+    if(ar)u.voice=ar;
+    if(btn){btn.classList.add('playing');btn.textContent='⏸ إيقاف';}
+    u.onend=function(){if(btn){btn.classList.remove('playing');btn.textContent='🔊 استمع';}};
+    u.onerror=function(){if(btn){btn.classList.remove('playing');btn.textContent='🔊 استمع';}};
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){return false}
+}
+function stopSpeech(btn){
+  try{window.speechSynthesis.cancel();}catch(e){}
+  if(btn){btn.classList.remove('playing');btn.textContent='🔊 استمع';}
+}
+function speakHadith(btn){
+  var t=document.getElementById('hadithDay').textContent||'';
+  var r=document.getElementById('hadithRef').textContent||'';
+  if(btn.classList.contains('playing')){stopSpeech(btn);btn.textContent='🔊 استمع للحديث';return;}
+  if(!speakText(t+' — '+r,btn)){
+    btn.textContent='الصوت غير متوفر على هذا الجهاز';
+    setTimeout(function(){btn.textContent='🔊 استمع للحديث';},3000);
+  }else{btn.textContent='⏸ إيقاف';}
+}
+/* Prophets' stories — short summaries with Quran references (no invented scripture) */
+var STORIES=[
+ {t:'نوح عليه السلام',r:'سورة نوح ١–٢٨ • سورة هود ٢٥–٤٩',x:'دعا نوح قومه إلى توحيد الله تسعمئة وخمسين سنة، فآمن معه قليل، فأمره الله أن يصنع السفينة، فنجا بها المؤمنون، وغرق من كذّب.'},
+ {t:'إبراهيم عليه السلام',r:'سورة الأنعام ٧٤–٨٣ • سورة البقرة ١٢٤–١٢٧',x:'حاجّ إبراهيم قومه في عبادة الأصنام، وألقوه في النار فجعلها الله برداً وسلاماً، وبنى مع ابنه إسماعيل الكعبة، ودعا للذرية بالإمامة.'},
+ {t:'موسى عليه السلام',r:'سورة طه ٩–٩٨ • سورة القصص ٣–٢٨',x:'أرسل الله موسى إلى فرعون بالآيات، فانشق البحر لبني إسرائيل ونجوا، وغرق فرعون وجنوده، وأنزل الله التوراة على موسى.'},
+ {t:'يوسف عليه السلام',r:'سورة يوسف ٤–١٠١',x:'رأى يوسف رؤيا الشمس والقمر والكواكب ساجدة، فابتلي بالبئر والسجن، ثم مكّنه الله في مصر، وجمعه بإخوته وأبويه، وعفا عن إخوته.'},
+ {t:'محمد ﷺ',r:'سورة الأحزاب ٢١ • سورة الضحى ٦–٨',x:'وُلد يتيماً، ونزل عليه الوحي في غار حراء، فدعا إلى التوحيد، وهاجر إلى المدينة، وأقام دولة العدل والرحمة، وكان خُلقه القرآن.'}
+];
+function renderStoriesAudio(){
+  var list=document.getElementById('storiesAudioList'); if(!list)return;
+  var st=document.getElementById('ttsStatus');
+  if(!('speechSynthesis' in window)&&st){st.textContent='تنبيه: القراءة الصوتية غير متوفرة على هذا الجهاز — يمكنك قراءة القصص هنا.';}
+  list.innerHTML=STORIES.map(function(s,i){
+    return '<div class="story-item"><h4>'+s.t+'</h4><p style="margin:4px 0">'+s.x+'</p><p style="color:var(--muted);font-weight:700;font-size:13px;margin:4px 0">المرجع: '+s.r+'</p><button class="tts-btn" onclick="speakStory('+i+',this)">🔊 استمع</button></div>';
+  }).join('');
+}
+function speakStory(i,btn){
+  if(btn.classList.contains('playing')){stopSpeech(btn);return;}
+  document.querySelectorAll('#storiesAudioList .tts-btn.playing').forEach(function(b){b.classList.remove('playing');b.textContent='🔊 استمع';});
+  var s=STORIES[i];
+  if(!speakText(s.t+'. '+s.x,btn)){
+    var st=document.getElementById('ttsStatus');
+    if(st)st.textContent='الصوت غير متوفر على هذا الجهاز حالياً.';
+  }
+}
+
+applyFriday(); dailyContent(); setNeedle(136); updateLocationLabel(); renderResumeCard(); renderChallenge(); renderStoriesAudio(); renderRamadan(); initCapacitorNotifications(); checkForUpdate();
 loadPrayers(); loadSurahs(); showAdhkar('morning',document.querySelector('[data-adh="morning"]'));
 // On open: check the geolocation permission state, then ask for GPS right away so prayer times + Qibla use the real location, not just Cairo. If blocked or denied, a clear reason + fix steps show in the banner, Cairo stays as the default, and the «استخدم موقعي» button remains available anytime.
 initLocation();
