@@ -282,7 +282,7 @@ body.night .home-sec-title{color:#FFE9A8}
       <h2>🌙 رمضان كريم</h2>
       <p style="margin:4px 0;font-weight:800;font-size:18px" id="ramadanTitle">—</p>
       <p style="margin:4px 0" id="ramadanTimes">—</p>
-      <p style="margin:8px 0" class="quran-font" id="ramadanDua">دعاء الإفطار: «ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله»</p>
+      <p style="margin:8px 0" class="quran-font" id="ramadanDua">دعاء الإفطار: «ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله» — أبو داود 2357 — حسن</p>
       <h3 style="margin-top:12px">📖 تحدي ختمة رمضان — جزء في اليوم</h3>
       <div class="progress-bar"><div class="progress-fill" id="khatmaFill" style="width:0%"></div></div>
       <p style="margin:4px 0;font-weight:700" id="khatmaText">٠ / ٣٠ جزءاً</p>
@@ -342,6 +342,7 @@ body.night .home-sec-title{color:#FFE9A8}
         </ul>
         <h3 style="margin-top:16px">🔊 التنبيهات وصوت الأذان</h3>
         <p style="margin:4px 0">أيوه، <b>صوت الأذان بيشتغل في نسخة HTML دي</b> — أذان حقيقي كامل بصوت مؤذن الحرم المكي، بيشتغل تلقائيًا عند دخول وقت كل صلاة (الفجر، الظهر، العصر، المغرب، العشاء) <b>طالما الصفحة مفتوحة</b>. جرّبه بنفسك دلوقتي:</p>
+        <p style="margin:4px 0;font-size:14px">🕌 <b>أذان الفجر:</b> الصوت المضمّن حالياً هو الأذان العادي، وأذان الفجر بصيغة «الصلاة خير من النوم» سيُضاف في النسخة القادمة.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0">
           <button type="button" class="adhan-btn" id="adhanTestBtn" onclick="toggleAdhanTest()">🔊 جرّب صوت الأذان الآن</button>
           <span id="adhanStatus" role="status" aria-live="polite" style="font-weight:700;font-size:14px"></span>
@@ -483,7 +484,7 @@ body.night .home-sec-title{color:#FFE9A8}
     </div>
   </section>
 
-  <footer>رفيق — نسخة HTML ثابتة • المواقيت من Aladhan بطريقة الهيئة المصرية (٥) — أو من إحداثيات موقعك لو فعّلت GPS • نص القرآن وصوته من AlQuran Cloud (رواية حفص، تلاوة العفاسي)<br>موقعك بيُستخدم داخل متصفحك لحساب المواقيت والقبلة واسم مدينتك فقط، ومش بيتحفظ. هذه النسخة لا تحفظ أي إدخال ولا تنقل تقدّمك من النسخة الكاملة — كل عدّاد يبدأ من الصفر عند تحديث الصفحة.</footer>
+  <footer>رفيق — نسخة HTML ثابتة • المواقيت من Aladhan بطريقة الهيئة المصرية (٥) — أو من إحداثيات موقعك لو فعّلت GPS • نص القرآن وصوته من AlQuran Cloud (رواية حفص، تلاوة العفاسي)<br>موقعك (يُحفظ ٣٠ يوماً) وصلواتك وتقدّم ختمتك وآخر موضع قراءة محفوظة على جهازك فقط ولا تُرسل لأي خادم، ويمكنك مسحها من إعدادات المتصفح. هذه النسخة لا تنقل تقدّمك من النسخة الكاملة.</footer>
 </div>
 <div class="pattern"></div>
 
@@ -697,6 +698,8 @@ function initLocation(){
       setLocationStatus('موقعك محفوظ من قبل: '+gpsCityName+' — المواقيت والقبلة محسوبة من إحداثياتك الفعلية.',true);
       var b=document.getElementById('useLocationBtn'); if(b)b.textContent='📍 موقعي مفعّل — تحديث الموقع';
       updateLocationLabel();
+      loadPrayers();
+      updateQiblaFromCoords(userLat,userLon,gpsCityName);
       return;
     }
   }catch(e){}
@@ -951,14 +954,14 @@ morning:[
  {t:'آية الكرسي: «اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ»',r:1,s:'البقرة: ٢٥٥'},
  {t:'سورة الإخلاص والمعوذتين',r:3,s:'الإخلاص والفلق والناس'},
  {t:'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',r:1,s:'رواه مسلم'},
- {t:'اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور',r:1,s:'رواه الترمذي — حسن'},
+ {t:'اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور',r:1,s:'الترمذي 3391 — حسن'},
  {t:'سبحان الله وبحمده',r:100,s:'متفق عليه'},
- {t:'رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا',r:3,s:'رواه أبو داود'}],
+ {t:'رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا',r:3,s:'أبو داود 5072 — صحيح'}],
 evening:[
  {t:'آية الكرسي: «اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ»',r:1,s:'البقرة: ٢٥٥'},
  {t:'سورة الإخلاص والمعوذتين',r:3,s:'الإخلاص والفلق والناس'},
  {t:'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له',r:1,s:'رواه مسلم'},
- {t:'اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير',r:1,s:'رواه الترمذي — حسن'},
+ {t:'اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير',r:1,s:'الترمذي 3391 — حسن'},
  {t:'أعوذ بكلمات الله التامات من شر ما خلق',r:3,s:'رواه مسلم'},
  {t:'سبحان الله وبحمده',r:100,s:'متفق عليه'}],
 after:[
@@ -970,7 +973,7 @@ sleep:[
  {t:'باسمك اللهم أموت وأحيا',r:1,s:'متفق عليه'},
  {t:'سورة الملك',r:1,s:'الملك: ١–٣٠ — تذكير قبل النوم'},
  {t:'آية الكرسي',r:1,s:'البقرة: ٢٥٥'},
- {t:'اللهم قني عذابك يوم تبعث عبادك',r:3,s:'رواه أبو داود والترمذي'}]
+ {t:'اللهم قني عذابك يوم تبعث عبادك',r:3,s:'أبو داود 5045 / الترمذي 3398 — صحيح'}]
 };
 var adhCounts={};
 function showAdhkar(key,btn){
@@ -1021,7 +1024,7 @@ function dailyContent(){
 }
 // In-app update check: compares the installed build with version.json on GitHub.
 // Silent on any failure (offline, network error, bad JSON) — the card only shows when a newer version exists.
-var CURRENT_VERSION_CODE = 3;
+var CURRENT_VERSION_CODE = 4;
 async function checkForUpdate(){
   try{
     var res = await fetch('https://raw.githubusercontent.com/mohamedarafat107-lang/rafiq-apk/main/version.json?ts=' + Date.now(), {cache: 'no-store'});
@@ -1059,7 +1062,8 @@ function markPrayed(k,btn){
   try{
     var p=getPrayed(); var t=todayStr();
     if(!p[t])p[t]={};
-    p[t][k]=true;
+    if(p[t][k]){delete p[t][k];}
+    else{p[t][k]=true;}
     localStorage.setItem(PRAYED_KEY,JSON.stringify(p));
   }catch(e){}
   renderPrayers();
